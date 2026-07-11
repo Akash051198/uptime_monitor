@@ -1,0 +1,141 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #0f1117;
+  color: #e6e8ee;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+header h1 {
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #9aa1ac;
+  margin-top: 0;
+  font-size: 0.9rem;
+}
+
+.add-form {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.5rem 0;
+  flex-wrap: wrap;
+}
+
+.add-form input {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #2a2e39;
+  background: #171a21;
+  color: #e6e8ee;
+  font-size: 0.95rem;
+}
+
+.add-form button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  border: none;
+  background: #4f7cff;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-form button:hover {
+  background: #3d63d9;
+}
+
+.form-error {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  min-height: 1.2rem;
+  margin: 0 0 1rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+thead th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #9aa1ac;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #2a2e39;
+}
+
+tbody td {
+  padding: 0.75rem 0.8rem;
+  border-bottom: 1px solid #1c1f28;
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background: #171a21;
+}
+
+.empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 2rem !important;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge.up {
+  background: rgba(52, 199, 89, 0.15);
+  color: #34c759;
+}
+
+.badge.down {
+  background: rgba(255, 69, 58, 0.15);
+  color: #ff453a;
+}
+
+.badge.pending {
+  background: rgba(255, 214, 10, 0.15);
+  color: #ffd60a;
+}
+
+.url-cell {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.delete-btn:hover {
+  color: #ff453a;
+}

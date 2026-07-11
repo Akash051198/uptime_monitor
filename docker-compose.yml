@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: uptime-backend
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - DB_DIR=/data
+      - CHECK_INTERVAL_MS=60000
+      - CHECK_TIMEOUT_MS=5000
+    volumes:
+      - monitor-data:/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: uptime-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  monitor-data:

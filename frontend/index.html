@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uptime Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🟢 Uptime Monitor</h1>
+      <p class="subtitle">Checks every ~60 seconds. Auto-refreshes every 5 seconds.</p>
+    </header>
+
+    <form id="add-form" class="add-form">
+      <input
+        type="text"
+        id="url-input"
+        placeholder="https://example.com"
+        required
+      />
+      <input
+        type="text"
+        id="name-input"
+        placeholder="Label (optional)"
+      />
+      <button type="submit">Add URL</button>
+    </form>
+    <p id="form-error" class="form-error"></p>
+
+    <table id="urls-table">
+      <thead>
+        <tr>
+          <th>Status</th>
+          <th>Name</th>
+          <th>URL</th>
+          <th>HTTP Code</th>
+          <th>Response Time</th>
+          <th>Last Checked</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="urls-body">
+        <tr><td colspan="7" class="empty">No URLs yet. Add one above.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
