@@ -13,19 +13,19 @@ each one is up or down, along with response time — built as a strict MVP.
 ## Architecture
 
 ```
-┌─────────────┐        every 5s (poll)        ┌──────────────┐
+┌─────────────┐        every 5s (poll)         ┌──────────────┐
 │  Frontend   │ ─────────────────────────────▶ │   Backend    │
 │  (nginx,    │ ◀───────────────────────────── │  (Express)   │
-│  port 8080) │        JSON status data         │  port 4000   │
-└─────────────┘                                 └──────┬───────┘
-                                                        │ every 60s
-                                                        ▼
+│  port 8080) │        JSON status data        │  port 4000   │
+└─────────────┘                                └──────┬───────┘
+                                                      │ every 60s
+                                                      ▼
                                                 ┌──────────────┐
                                                 │  Monitored   │
                                                 │  URLs (web)  │
                                                 └──────┬───────┘
-                                                        │
-                                                        ▼
+                                                       │
+                                                       ▼
                                                  ┌─────────────┐
                                                  │   SQLite    │
                                                  │  (volume)   │
@@ -83,12 +83,9 @@ curl http://localhost:4000/api/urls
 
 ## Cost & Ops Considerations
 
-Two small guardrails are already in the code, since this app's ongoing
+A small guardrails are already in the code, since this app's ongoing
 compute cost scales directly with how many URLs it's pinging:
 
-- **Rate limiting** on `POST /api/urls` — max 10 registrations per IP per
-  minute (`express-rate-limit`), so a bug or bad actor can't spike the
-  registration rate.
 - **A hard cap on total monitored URLs** — `MAX_MONITORED_URLS` (default
   100). Once hit, new registrations are rejected with a clear `429` until
   one is removed, rather than letting the background ping job (and the
@@ -161,7 +158,7 @@ with modest scale (a few dozen URLs, checks once a minute):
   that to be environment-specific (e.g. a relative path once both services
   share the ALB's domain) rather than hardcoded.
 
-Hypothetical Terraform sketch (illustrative only, not production-hardened):
+## Hypothetical Terraform sketch (illustrative only, not production-hardened):
 
 ```hcl
 resource "aws_ecr_repository" "backend" {
